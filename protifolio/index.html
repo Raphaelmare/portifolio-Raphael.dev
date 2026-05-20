@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raphael Marendino – Dev & Automação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-canvas">
+  <canvas id="particleCanvas"></canvas>
+  <div class="bg-gradient"></div>
+  <div class="noise"></div>
+</div>
+
+<nav>
+  <div class="container">
+    <div class="nav-logo">RM.dev</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre" onclick="closeMenu()">sobre</a></li>
+      <li><a href="#skills" onclick="closeMenu()">skills</a></li>
+      <li><a href="#projetos" onclick="closeMenu()">projetos</a></li>
+      <li><a href="#experiencia" onclick="closeMenu()">experiência</a></li>
+      <li><a href="#formacao" onclick="closeMenu()">formação</a></li>
+      <li><a href="https://wa.me/5511976829870?text=Olá%20Raphael!" target="_blank" class="nav-cta">Contato ↗</a></li>
+    </ul>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay"></div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">● disponível para novas oportunidades</div>
+      <h1>
+        <span class="role">Back-end · Automação · Dados</span>
+        <span class="name">Raphael<br>Marendino</span>
+      </h1>
+      <p class="hero-desc">
+        Desenvolvedor back-end com foco em <strong>automação de processos</strong> e análise de dados. Analista júnior com experiência em <strong>Power BI</strong>, Excel e 9 meses em Datacenter corporativo. Especialista em <strong>n8n</strong> e integrações HTTP.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/5511976829870?text=Olá%20Raphael,%20vi%20seu%20portfólio!" target="_blank" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="#projetos" class="btn-ghost">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Ver projetos
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-orb">
+        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.3"/><stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+            <radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.25"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+            <filter id="blur1"><feGaussianBlur stdDeviation="10"/></filter>
+          </defs>
+          <circle cx="200" cy="200" r="185" fill="none" stroke="url(#g1)" stroke-width="1" opacity="0.4"><animateTransform attributeName="transform" type="rotate" values="0 200 200;360 200 200" dur="22s" repeatCount="indefinite"/></circle>
+          <circle cx="200" cy="200" r="145" fill="none" stroke="rgba(139,92,246,0.18)" stroke-width="1" stroke-dasharray="6 14"><animateTransform attributeName="transform" type="rotate" values="360 200 200;0 200 200" dur="16s" repeatCount="indefinite"/></circle>
+          <circle cx="200" cy="200" r="105" fill="none" stroke="rgba(59,130,246,0.16)" stroke-width="1" stroke-dasharray="3 9"><animateTransform attributeName="transform" type="rotate" values="0 200 200;360 200 200" dur="11s" repeatCount="indefinite"/></circle>
+          <circle cx="200" cy="200" r="65" fill="url(#g2)" filter="url(#blur1)"><animate attributeName="r" values="60;72;60" dur="4s" repeatCount="indefinite"/></circle>
+          <circle cx="200" cy="200" r="42" fill="url(#g1)"><animate attributeName="r" values="40;48;40" dur="3s" repeatCount="indefinite"/></circle>
+          <g><animateTransform attributeName="transform" type="rotate" values="0 200 200;360 200 200" dur="7s" repeatCount="indefinite"/><circle cx="385" cy="200" r="5" fill="#60a5fa" opacity="0.9"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="3.5s" repeatCount="indefinite"/></circle></g>
+          <g><animateTransform attributeName="transform" type="rotate" values="120 200 200;480 200 200" dur="9s" repeatCount="indefinite"/><circle cx="385" cy="200" r="4" fill="#a78bfa" opacity="0.8"/></g>
+          <g><animateTransform attributeName="transform" type="rotate" values="240 200 200;600 200 200" dur="11s" repeatCount="indefinite"/><circle cx="345" cy="200" r="3" fill="#c084fc" opacity="0.6"/></g>
+          <text x="155" y="138" font-family="monospace" font-size="11" fill="rgba(96,165,250,0.5)">Python</text>
+          <text x="208" y="268" font-family="monospace" font-size="11" fill="rgba(167,139,250,0.5)">PostgreSQL</text>
+          <text x="175" y="272" font-family="monospace" font-size="10" fill="rgba(192,132,252,0.45)">n8n</text>
+          <text x="166" y="148" font-family="monospace" font-size="10" fill="rgba(96,165,250,0.4)">Claude Code</text>
+        </svg>
+        <div class="floating-badges">
+          <div class="badge b1">⚡ n8n Automation</div>
+          <div class="badge b2">🤖 AI Training</div>
+          <div class="badge b3">🗄️ PostgreSQL</div>
+          <div class="badge b4">🔧 Claude Code</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">🐍 Python</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🗄️ PostgreSQL</span><span class="marquee-sep"></span>
+    <span class="marquee-item">⚙️ n8n Automation</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🤖 Claude Code</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🌐 JavaScript</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🏛️ Oracle DB</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🔀 Git & Scrum</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🏢 Datacenter</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🧠 Claude Cowork</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🔗 APIs REST & Webhooks</span><span class="marquee-sep"></span>
+    <span class="marquee-item">💾 MySQL · MariaDB</span><span class="marquee-sep"></span>
+
+    <span class="marquee-item">🐍 Python</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🗄️ PostgreSQL</span><span class="marquee-sep"></span>
+    <span class="marquee-item">⚙️ n8n Automation</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🤖 Claude Code</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🌐 JavaScript</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🏛️ Oracle DB</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🔀 Git & Scrum</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🏢 Datacenter</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🧠 Claude Cowork</span><span class="marquee-sep"></span>
+    <span class="marquee-item">🔗 APIs REST & Webhooks</span><span class="marquee-sep"></span>
+    <span class="marquee-item">💾 MySQL · MariaDB</span><span class="marquee-sep"></span>
+  </div>
+</div>
+
+
+<section id="sobre">
+  <div class="container">
+    <div class="section-label">01 / sobre mim</div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-title">Quem <em>sou eu</em></div>
+        <p>Sou <span class="hi">Raphael Marendino</span>, desenvolvedor back-end com foco em <strong>automação de processos</strong> e resolução de problemas operacionais através de tecnologia. Graduando em Ciência da Computação pela ENIAC, com técnico concluído em Desenvolvimento de Sistemas pela Rede Federal de Educação Profissional de SP.</p>
+        <p>Possuo <strong>9 meses de experiência corporativa</strong> no Datacenter da Prefeitura de Guarulhos, onde atuei no desenvolvimento de soluções em Python, migração de bancos de dados relacionais (PostgreSQL e Oracle) e manutenção de sistemas internos de grande escala.</p>
+        <p>Atuo também como <strong>analista júnior orientado a dados</strong>: construo e processo dashboards em <strong>Excel</strong> e <strong>Power BI</strong>, transformando dados brutos em indicadores estratégicos para tomada de decisão. Complemento essa atuação com automações inteligentes via <strong>n8n</strong> — integrações HTTP, webhooks, APIs REST e treinamento de modelos de IA aplicados a processos corporativos.</p>
+        <p>Perfil técnico, analítico e orientado a resultados, com experiência real em ambiente corporativo e domínio de ferramentas modernas de desenvolvimento e inteligência artificial.</p>
+        <div class="divider"></div>
+        <a href="https://mail.google.com/mail/?view=cm&to=raphaelmarendino@gmail.com&su=Oportunidade%20de%20Estágio" target="_blank" class="btn-ghost" style="font-size:.82rem;padding:.65rem 1.3rem;width:fit-content">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.642l8.073-6.149C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          raphaelmarendino@gmail.com
+        </a>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">9m</div><div class="stat-label">Experiência em Datacenter</div></div>
+          <div class="stat-card"><div class="stat-num">8+</div><div class="stat-label">Tecnologias dominadas</div></div>
+          <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">Bancos de dados</div></div>
+          <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Automações n8n</div></div>
+        </div>
+        <div class="about-location">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Guarulhos – São Paulo, Brasil
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="skills" style="padding-top:2rem">
+  <div class="container">
+    <div class="section-label">02 / habilidades</div>
+    <div class="section-title reveal">Stack <em>técnico</em></div>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-icon">⚡</div>
+        <h3>Linguagens</h3>
+        <div class="skill-tags">
+          <span class="skill-tag blue">Python</span>
+          <span class="skill-tag blue">JavaScript</span>
+          <span class="skill-tag blue">C#</span>
+          <span class="skill-tag blue">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-1">
+        <div class="skill-group-icon">🗄️</div>
+        <h3>Banco de Dados</h3>
+        <div class="skill-tags">
+          <span class="skill-tag purple">PostgreSQL</span>
+          <span class="skill-tag purple">Oracle</span>
+          <span class="skill-tag purple">MySQL</span>
+          <span class="skill-tag purple">MariaDB</span>
+          <span class="skill-tag purple">SQLite</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-2">
+        <div class="skill-group-icon">🛠️</div>
+        <h3>Dev & Ferramentas</h3>
+        <div class="skill-tags">
+          <span class="skill-tag violet">Git</span>
+          <span class="skill-tag violet">React</span>
+          <span class="skill-tag violet">Bootstrap</span>
+          <span class="skill-tag violet">Scrum</span>
+          <span class="skill-tag violet">Datacenter</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-3">
+        <div class="skill-group-icon">🤖</div>
+        <h3>IA & Automação</h3>
+        <div class="skill-tags">
+          <span class="skill-tag blue">n8n</span>
+          <span class="skill-tag blue">HTTP Automation</span>
+          <span class="skill-tag blue">Webhooks</span>
+          <span class="skill-tag purple">Treinar modelos IA</span>
+          <span class="skill-tag purple">Claude Code</span>
+          <span class="skill-tag violet">Claude Cowork</span>
+        </div>
+      </div>
+      <div class="skill-group reveal reveal-delay-4">
+        <div class="skill-group-icon">📊</div>
+        <h3>Dados & BI</h3>
+        <div class="skill-tags">
+          <span class="skill-tag blue">Power BI</span>
+          <span class="skill-tag blue">Excel Avançado</span>
+          <span class="skill-tag purple">Dashboards</span>
+          <span class="skill-tag purple">KPIs & Indicadores</span>
+          <span class="skill-tag violet">ETL / Tratamento de dados</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-bars reveal" style="max-width:580px;margin-top:3rem">
+      <div class="section-label" style="margin-bottom:1.5rem">proficiência</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">n8n & Automação HTTP</span><span class="skill-bar-pct">85%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Claude Code & IA Tools</span><span class="skill-bar-pct">88%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Python</span><span class="skill-bar-pct">80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">SQL / Bancos de Dados</span><span class="skill-bar-pct">78%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">JavaScript</span><span class="skill-bar-pct">65%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="65"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Power BI & Dashboards</span><span class="skill-bar-pct">75%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-header"><span class="skill-bar-name">Excel Avançado</span><span class="skill-bar-pct">80%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos" class="carousel-section">
+  <div class="container">
+    <div class="section-label">03 / projetos & destaques</div>
+    <div class="section-title reveal">O que já <em>construí</em></div>
+    <div class="carousel-outer reveal">
+      <div class="carousel-track" id="carouselTrack">
+
+        <div class="carousel-card">
+          <div class="card-icon">📊</div>
+          <div class="card-label">Power BI · Excel · Dados</div>
+          <div class="card-title">Dashboards & Análise de Dados</div>
+          <div class="card-desc">Criação e processamento de dashboards estratégicos em Power BI e Excel, consolidando dados operacionais em indicadores visuais de desempenho (KPIs) para apoio à tomada de decisão corporativa.</div>
+          <div class="card-tags"><span class="card-tag">Power BI</span><span class="card-tag p">Excel Avançado</span><span class="card-tag v">KPIs</span></div>
+        </div>
+
+        <div class="carousel-card">
+          <div class="card-icon">🐍</div>
+          <div class="card-label">Python · Datacenter</div>
+          <div class="card-title">Otimizador de Processos Internos</div>
+          <div class="card-desc">Aplicação Python desenvolvida na Prefeitura de Guarulhos para automatizar processos do Datacenter, reduzindo trabalho manual e aumentando a eficiência operacional da equipe.</div>
+          <div class="card-tags"><span class="card-tag">Python</span><span class="card-tag p">Datacenter</span><span class="card-tag v">Automação</span></div>
+        </div>
+
+        <div class="carousel-card">
+          <div class="card-icon">🗄️</div>
+          <div class="card-label">PostgreSQL · Oracle</div>
+          <div class="card-title">Migração de Banco de Dados Legado</div>
+          <div class="card-desc">Participação ativa na migração, manutenção e recuperação de estruturas legadas de dados. Organização e documentação completa de bancos PostgreSQL e Oracle em ambiente corporativo real.</div>
+          <div class="card-tags"><span class="card-tag">PostgreSQL</span><span class="card-tag p">Oracle</span><span class="card-tag v">Migração</span></div>
+        </div>
+
+        <div class="carousel-card">
+          <div class="card-icon">⚙️</div>
+          <div class="card-label">n8n · HTTP · IA</div>
+          <div class="card-title">Pipeline de Automação com IA</div>
+          <div class="card-desc">Fluxos completos de automação no n8n integrando HTTP, webhooks e APIs REST. Treinamento de modelo de IA do zero integrado ao pipeline de automação corporativa.</div>
+          <div class="card-tags"><span class="card-tag">n8n</span><span class="card-tag p">HTTP Automation</span><span class="card-tag v">AI Training</span></div>
+        </div>
+
+        <div class="carousel-card">
+          <div class="card-icon">🤖</div>
+          <div class="card-label">Claude Code · Cowork</div>
+          <div class="card-title">Desenvolvimento Assistido por IA</div>
+          <div class="card-desc">Uso avançado de Claude Code para desenvolvimento em CLI e Claude Cowork para automação de gestão. Integração total de IA no fluxo de desenvolvimento e tarefas corporativas diárias.</div>
+          <div class="card-tags"><span class="card-tag">Claude Code</span><span class="card-tag p">Cowork</span><span class="card-tag v">AI-driven Dev</span></div>
+        </div>
+
+        <div class="carousel-card">
+          <div class="card-icon">🌐</div>
+          <div class="card-label">Full Stack · Web</div>
+          <div class="card-title">Sistemas Internos Web</div>
+          <div class="card-desc">Colaboração no desenvolvimento de sistemas internos com JavaScript, React e Bootstrap. Criação de interfaces funcionais integradas a bancos de dados relacionais via SQL.</div>
+          <div class="card-tags"><span class="card-tag">JavaScript</span><span class="card-tag p">React</span><span class="card-tag v">Bootstrap</span></div>
+        </div>
+
+        <div class="carousel-card">
+          <div class="card-icon">🔗</div>
+          <div class="card-label">APIs · Webhooks</div>
+          <div class="card-title">Integração via APIs REST</div>
+          <div class="card-desc">Automações end-to-end com integrações HTTP, consumo de APIs REST externas, tratamento de webhooks e construção de fluxos completos para sistemas corporativos.</div>
+          <div class="card-tags"><span class="card-tag">APIs REST</span><span class="card-tag p">Webhooks</span><span class="card-tag v">HTTP Flows</span></div>
+        </div>
+
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="prevBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button class="carousel-btn" id="nextBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="container">
+    <div class="section-label">04 / trajetória</div>
+    <div class="section-title reveal">Experiência <em>profissional</em></div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Jan/2026 – presente</div>
+        <div class="timeline-role">Auxiliar em Automação & Softwares Internos</div>
+        <div class="timeline-company">
+          Empresa Atual
+          <span style="font-size:.6rem;padding:.17rem .52rem;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);border-radius:100px;color:var(--blue-light);font-family:'DM Mono',monospace">● atual</span>
+        </div>
+        <div class="timeline-card">
+          <ul>
+            <li>Automação de processos internos com fluxos HTTP e integrações via <strong style="color:var(--purple-light)">n8n</strong></li>
+            <li>Criação e treinamento de modelos de IA do zero com pipelines personalizados no n8n</li>
+            <li>Desenvolvimento de workflows com requisições HTTP, webhooks e APIs REST</li>
+            <li>Organização, manutenção e documentação de softwares internos corporativos</li>
+            <li>Uso orientado de <strong style="color:var(--blue-light)">Claude Cowork</strong> para gestão e automação de tarefas</li>
+            <li>Domínio de <strong style="color:var(--violet)">Claude Code</strong> para desenvolvimento assistido por IA em linha de comando</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Abr/2025 – Dez/2025 · 9 meses</div>
+        <div class="timeline-role">Estagiário de T.I. e Datacenter</div>
+        <div class="timeline-company">Prefeitura de Guarulhos – SP</div>
+        <div class="timeline-card">
+          <ul>
+            <li>Desenvolvimento de aplicação em Python para otimização de processos internos</li>
+            <li>Apoio na migração, manutenção e organização de bancos de dados (PostgreSQL e Oracle)</li>
+            <li>Participação na documentação e recuperação de estruturas legadas de dados</li>
+            <li>Colaboração no desenvolvimento de sistemas internos corporativos</li>
+            <li>9 meses de imersão em ambiente real de Datacenter corporativo</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Out/2023 – Dez/2023</div>
+        <div class="timeline-role">Auxiliar de Logística</div>
+        <div class="timeline-company">Mercado Livre</div>
+        <div class="timeline-card">
+          <ul>
+            <li>Apoio nas atividades de recebimento e expedição de mercadorias</li>
+            <li>Organização de estoque e controle de fluxo logístico</li>
+            <li>Desenvolvimento de disciplina, responsabilidade e trabalho em equipe</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="formacao">
+  <div class="container">
+    <div class="section-label">05 / educação</div>
+    <div class="section-title reveal">Formação <em>acadêmica</em></div>
+    <div class="edu-grid">
+      <div class="edu-card reveal">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-degree">Bacharelado em Ciência da Computação</div>
+        <div class="edu-school">ENIAC – Guarulhos, SP</div>
+        <div class="edu-year">2026 – cursando</div>
+        <div class="edu-badge">Em andamento</div>
+      </div>
+      <div class="edu-card reveal reveal-delay-1">
+        <div class="edu-icon">📜</div>
+        <div class="edu-degree">Técnico em Desenvolvimento de Sistemas</div>
+        <div class="edu-school">Rede Federal de Educação Profissional de SP</div>
+        <div class="edu-year">2024 – 2025</div>
+        <div class="edu-badge">✓ Concluído</div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem">
+      <div class="section-label" style="margin-bottom:1.5rem">certificações</div>
+      <div class="cert-grid reveal">
+        <div class="cert-card">
+          <div class="cert-icon-wrap">🏅</div>
+          <div><div class="cert-name">Oracle Data Platform Foundations</div><div class="cert-org">Oracle · Associate</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon-wrap">📊</div>
+          <div><div class="cert-name">Soluções Preditivas com R/Python</div><div class="cert-org">Data Science</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon-wrap">📈</div>
+          <div><div class="cert-name">Excel Intermediário</div><div class="cert-org">Microsoft Office</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:3rem">
+      <div class="section-label" style="margin-bottom:1.5rem">competências comportamentais</div>
+      <div class="soft-grid reveal">
+        <div class="soft-item"><span class="soft-icon">🚀</span> Proatividade</div>
+        <div class="soft-item"><span class="soft-icon">📋</span> Organização</div>
+        <div class="soft-item"><span class="soft-icon">⚡</span> Aprendizado rápido</div>
+        <div class="soft-item"><span class="soft-icon">🤝</span> Trabalho em equipe</div>
+        <div class="soft-item"><span class="soft-icon">💬</span> Boa comunicação</div>
+        <div class="soft-item"><span class="soft-icon">🛡️</span> Resiliência</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container">
+    <div class="contact-wrapper reveal">
+      <div class="section-label" style="justify-content:center;margin-bottom:1rem">06 / contato</div>
+      <h2>Vamos <em style="font-style:normal;background:linear-gradient(135deg,#60a5fa,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">trabalhar</em> juntos?</h2>
+      <p>Disponível para oportunidades em back-end, automação de processos, análise de dados e Power BI.</p>
+      <div class="contact-links">
+        <a href="https://mail.google.com/mail/?view=cm&to=raphaelmarendino@gmail.com&su=Oportunidade%20de%20colaboração" target="_blank" class="contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.642l8.073-6.149C21.69 2.28 24 3.434 24 5.457z"/></svg>
+          Gmail
+        </a>
+        <a href="https://wa.me/5511976829870?text=Olá%20Raphael,%20vi%20seu%20portfólio%20e%20gostaria%20de%20conversar!" target="_blank" class="contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://github.com/Raphaelmare/banco-de-dados" target="_blank" class="contact-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <span>© 2026 Raphael Marendino</span>
+      <div class="footer-links">
+        <a href="https://github.com/Raphaelmare/banco-de-dados" target="_blank">GitHub</a>
+        <a href="https://mail.google.com/mail/?view=cm&to=raphaelmarendino@gmail.com" target="_blank">Email</a>
+        <a href="https://wa.me/5511976829870" target="_blank">WhatsApp</a>
+      </div>
+      <span>Feito com muito CSS</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
