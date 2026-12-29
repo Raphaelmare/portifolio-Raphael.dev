@@ -1,0 +1,1204 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raphael Marendino — Dados, BI &amp; Automação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --abyss:#061426;
+  --sea:#082c4c;
+  --mid:#075985;
+  --cyan:#38bdf8;
+  --cyan-soft:#7dd3fc;
+  --teal:#14b8a6;
+  --teal-soft:#5eead4;
+  --foam:#eaf6ff;
+  --muted:#c7e5f8;
+  --glass:#061426d9;
+  --glass-soft:#061426b8;
+  --line:#7dd3fc45;
+  --mono:ui-monospace,'Cascadia Mono','SFMono-Regular',Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+  background:linear-gradient(#075985,#082c4c 30%,#061426 80%,#075985);
+}
+body{
+  margin:0;
+  overflow-x:hidden;
+  background:none;
+  color:var(--foam);
+  font:18px/1.6 'Atkinson Hyperlegible',Verdana,sans-serif;
+}
+h1,h2,h3{
+  font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  line-height:1.05;
+  margin:0 0 .45em;
+  letter-spacing:-.02em;
+}
+h1{font-size:clamp(46px,7.6vw,106px);max-width:10em}
+h2{font-size:clamp(34px,4.5vw,58px)}
+h3{font-size:24px}
+p{max-width:60ch}
+a{color:var(--cyan);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--foam);outline-offset:3px}
+.wrap{width:min(1180px,90%);margin:auto}
+
+header{position:absolute;inset:0 0 auto;z-index:3}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:18px 0;gap:8px 20px}
+header a{color:var(--foam);text-decoration:none;padding:6px 0;display:inline-block}
+.brand{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand span{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--cyan-soft);margin-left:8px;letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px}
+nav a:hover{color:var(--cyan-soft)}
+
+#sea{position:fixed;inset:0;left:0;right:0;display:block;width:100%;height:100vh;height:100lvh;z-index:-1}
+#foam{position:fixed;inset:0;pointer-events:none;background:#bfeaff;opacity:0;z-index:-1}
+
+#hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#hero .wrap{position:relative;padding:132px 0 88px;text-shadow:0 2px 16px var(--abyss)}
+.shade{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 68% 72% at 18% 52%,#020912b5,#02091200 72%);
+  -webkit-mask-image:linear-gradient(#000 72%,#0000);
+  mask-image:linear-gradient(#000 72%,#0000);
+}
+.hero-tag{
+  display:inline-flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  padding:7px 14px;
+  margin-bottom:22px;
+  border-radius:999px;
+  border:1px solid #5eead466;
+  background:#0614269e;
+  backdrop-filter:blur(6px);
+  color:var(--teal-soft);
+  font:600 13px/1.3 var(--mono);
+  letter-spacing:.03em;
+  text-shadow:none;
+}
+.pulse{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal-soft);
+  box-shadow:0 0 0 0 #5eead480;
+  animation:pulse 2.2s infinite;
+  flex:none;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 #5eead480}
+  70%{box-shadow:0 0 0 9px #5eead400}
+  100%{box-shadow:0 0 0 0 #5eead400}
+}
+.hero-role{
+  display:block;
+  margin-bottom:10px;
+  font:600 14px/1.4 var(--mono);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--cyan-soft);
+}
+.hero-desc{font-size:clamp(18px,1.9vw,21px);max-width:56ch;color:var(--foam);margin:0 0 26px}
+.hero-desc strong{color:var(--cyan-soft)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:13px 22px;
+  border:2px solid var(--foam);
+  border-radius:40px;
+  color:var(--foam);
+  text-decoration:none;
+  font-weight:700;
+  text-shadow:none;
+  transition:transform .2s,background .2s,border-color .2s;
+}
+.btn:hover{transform:translateY(-3px);background:#38bdf833;border-color:var(--cyan-soft)}
+.btn.main{background:var(--foam);color:var(--abyss)}
+.btn.main:hover{background:var(--cyan-soft);border-color:var(--cyan-soft);color:var(--abyss)}
+.btn svg{width:18px;height:18px;flex:none}
+
+.marquee{
+  position:relative;
+  overflow:hidden;
+  border-block:1px solid #7dd3fc2e;
+  background:#06142688;
+  backdrop-filter:blur(6px);
+  padding:13px 0;
+  user-select:none;
+}
+.marquee-track{
+  display:flex;
+  align-items:center;
+  width:max-content;
+  animation:marquee 42s linear infinite;
+}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font:600 13px/1 var(--mono);
+  letter-spacing:.05em;
+  color:var(--muted);
+  white-space:nowrap;
+  padding:0 20px;
+}
+.marquee-sep{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--cyan);
+  opacity:.7;
+  flex:none;
+}
+
+section.d{position:relative;padding:108px 0;min-height:92vh;text-shadow:0 1px 12px #061426}
+section.d>.wrap{position:relative}
+.sec-label{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+  font:600 13px/1.2 var(--mono);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--teal-soft);
+}
+.sec-label::before{content:"";width:22px;height:1px;background:var(--teal-soft);opacity:.8}
+.sub-head{margin:58px 0 24px}
+.sub-head h3{font-size:clamp(24px,2.8vw,32px);margin:0 0 6px}
+.sub-head p{margin:0;color:var(--muted);font-size:17px}
+
+.glass{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:24px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 24px 50px #0006;
+  text-shadow:none;
+}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Sobre */
+#sobre{display:flex;align-items:center}
+.about-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:32px;align-items:start}
+.about-body{padding:34px}
+.about-body p{margin:0 0 16px;color:var(--foam);max-width:none}
+.about-body p:last-of-type{margin-bottom:24px}
+.about-body strong{color:var(--cyan-soft)}
+.about-aside{display:flex;flex-direction:column;gap:18px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-card{padding:22px 18px;text-align:center}
+.stat-num{
+  font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  font-size:clamp(30px,3.2vw,42px);
+  font-weight:800;
+  line-height:1;
+  color:var(--cyan-soft);
+  margin-bottom:6px;
+}
+.stat-label{font-size:14px;line-height:1.35;color:var(--muted)}
+.loc-pill{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:15px 18px;
+  font-size:15px;
+  color:var(--muted);
+}
+.loc-pill svg{width:18px;height:18px;stroke:var(--teal-soft);fill:none;stroke-width:2;flex:none}
+
+/* Projetos */
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.card{
+  grid-column:span 6;
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:28px;
+  overflow:hidden;
+  backdrop-filter:blur(10px);
+  box-shadow:0 30px 60px #0007;
+  transition:transform .4s ease,border-color .3s ease;
+  text-shadow:none;
+}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan)}
+.card.wide{grid-column:span 12;display:grid;grid-template-columns:1.8fr 1fr;align-items:center}
+.card.wide:hover,.card:has(video):hover{transform:none}
+.grid .card:last-child{border-radius:28px 92px 28px 28px}
+.media{
+  min-height:220px;
+  background:linear-gradient(160deg,#38bdf826,#06142600);
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media.has-video{min-height:0;aspect-ratio:16/9;background:#020912}
+.media.has-video video{object-fit:contain}
+.media svg{width:62%;max-height:190px;fill:none;stroke:var(--cyan);stroke-width:2}
+.info{padding:28px}
+.info dl{margin:0 0 14px}
+dt{font-weight:700;color:var(--cyan-soft);font-size:15px}
+dd{margin:0 0 10px;color:var(--foam);font-size:16px}
+.info a{font-weight:700;font-size:16px}
+
+/* Carrossel dos projetos originais */
+.carousel-outer{
+  --vis:3;
+  overflow:hidden;
+  padding:10px 0 6px;
+}
+.carousel-track{
+  display:flex;
+  gap:24px;
+  transition:transform .45s cubic-bezier(.22,.61,.36,1);
+  will-change:transform;
+}
+.c-card{
+  flex:0 0 calc((100% - (var(--vis) - 1) * 24px) / var(--vis));
+  display:flex;
+  flex-direction:column;
+  padding:26px;
+  transition:transform .3s ease,border-color .3s ease;
+}
+.c-card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.c-icon{
+  width:46px;height:46px;
+  border-radius:14px;
+  display:grid;place-items:center;
+  background:#38bdf81c;
+  border:1px solid #38bdf855;
+  margin-bottom:16px;
+}
+.c-icon svg{width:24px;height:24px;fill:none;stroke:var(--cyan-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.c-label{font:600 12px/1.3 var(--mono);color:var(--teal-soft);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.c-card h4{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:21px;line-height:1.15;margin:0 0 10px;color:var(--foam)}
+.c-card p{font-size:15.5px;line-height:1.55;color:var(--muted);margin:0 0 18px;max-width:none}
+.c-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto}
+.tag{
+  display:inline-block;
+  padding:4px 11px;
+  border-radius:999px;
+  font:600 12.5px/1.2 var(--mono);
+  background:#38bdf81a;
+  border:1px solid #38bdf844;
+  color:var(--foam);
+}
+.tag.teal{background:#14b8a61f;border-color:#5eead44d;color:var(--teal-soft)}
+.c-link{margin-top:16px;font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.c-btn{
+  width:44px;height:44px;
+  border-radius:50%;
+  border:1.5px solid var(--foam);
+  background:var(--glass);
+  color:var(--foam);
+  display:grid;place-items:center;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,opacity .2s;
+}
+.c-btn:hover:not(:disabled){background:#38bdf833;border-color:var(--cyan-soft)}
+.c-btn:disabled{opacity:.35;cursor:not-allowed}
+.c-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.carousel-dots{display:flex;align-items:center;gap:8px}
+.c-dot{
+  width:9px;height:9px;padding:0;
+  border-radius:999px;
+  border:0;
+  background:#7dd3fc55;
+  cursor:pointer;
+  transition:width .25s,background .25s;
+}
+.c-dot.active{width:26px;background:var(--cyan)}
+
+/* Competências */
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;position:relative;margin-top:28px}
+.route>svg{position:absolute;top:42px;left:14%;width:72%;height:4px;stroke:var(--foam);stroke-width:4;stroke-dasharray:4 14;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.station{position:relative;text-align:center}
+.orb{width:88px;height:88px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--abyss);border:2px solid var(--cyan);box-shadow:0 0 0 10px #06142655}
+.orb svg{width:40px;fill:none;stroke:var(--foam);stroke-width:2}
+.station ul{list-style:none;padding:0;margin:0}
+.station li{background:var(--glass);border:1px solid #7dd3fc30;border-radius:30px;padding:8px 14px;margin:9px 0;font-size:16px;text-shadow:none}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+.skill-card{padding:24px}
+.skill-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.skill-head svg{width:20px;height:20px;fill:none;stroke:var(--teal-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skill-head h4{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:19px;margin:0}
+.skill-tags{display:flex;flex-wrap:wrap;gap:7px}
+
+.bars-panel{max-width:680px;margin-top:28px;padding:28px 30px}
+.bars-panel h4{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:21px;margin:0 0 18px}
+.bar-item{margin-bottom:14px}
+.bar-item:last-child{margin-bottom:0}
+.bar-meta{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;gap:12px}
+.bar-meta span:last-child{font-family:var(--mono);color:var(--cyan-soft);font-size:13.5px}
+.bar-track{height:8px;border-radius:999px;background:#38bdf81c;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--cyan));transition:width 1s cubic-bezier(.22,.61,.36,1)}
+
+/* Trajetória */
+ol.timeline{list-style:none;padding:0;border-left:3px solid var(--mid);margin:24px 0 0 10px;max-width:820px}
+ol.timeline>li{position:relative;padding:0 0 34px 34px}
+ol.timeline>li:last-child{padding-bottom:0}
+ol.timeline>li::before{
+  content:"";
+  position:absolute;
+  left:-11px;top:6px;
+  width:19px;height:19px;
+  border-radius:50%;
+  background:var(--abyss);
+  border:3px solid var(--teal);
+}
+ol.timeline time{font:600 13.5px/1.3 var(--mono);color:var(--teal-soft);letter-spacing:.03em;display:block;margin-bottom:4px}
+ol.timeline h3{margin:0 0 2px;font-size:clamp(22px,2.4vw,26px)}
+.tl-company{font-size:16px;color:var(--cyan-soft);margin-bottom:12px;font-weight:700}
+.tl-card{padding:22px 26px}
+.tl-card ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.tl-card li{position:relative;padding-left:18px;font-size:16px;line-height:1.5;color:var(--foam)}
+.tl-card li::before{content:"▸";position:absolute;left:0;color:var(--teal-soft)}
+.tl-card strong{color:var(--cyan-soft)}
+
+/* Formação & Certificações */
+.edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:20px}
+.edu-card{padding:28px;display:flex;flex-direction:column;gap:6px}
+.edu-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#14b8a622;border:1px solid #5eead455;margin-bottom:10px}
+.edu-icon svg{width:22px;height:22px;fill:none;stroke:var(--teal-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.edu-card h3{margin:0;font-size:22px}
+.edu-school{color:var(--cyan-soft);font-size:16px;font-weight:700}
+.edu-year{font:600 13px/1.3 var(--mono);color:var(--muted);margin-bottom:8px}
+.edu-badge{
+  display:inline-flex;
+  align-self:flex-start;
+  padding:5px 12px;
+  border-radius:999px;
+  font:600 12.5px/1 var(--mono);
+  background:#38bdf81c;
+  border:1px solid #38bdf855;
+  color:var(--cyan-soft);
+}
+.edu-badge.done{background:#14b8a624;border-color:#5eead466;color:var(--teal-soft)}
+
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cert-card{padding:20px;display:flex;align-items:flex-start;gap:14px}
+.cert-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#38bdf81a;border:1px solid #38bdf844;flex:none}
+.cert-ico svg{width:20px;height:20px;fill:none;stroke:var(--cyan-soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cert-name{font-weight:700;font-size:16px;line-height:1.3;color:var(--foam);margin-bottom:3px}
+.cert-org{font:600 12.5px/1.2 var(--mono);color:var(--muted)}
+
+.soft-grid{display:flex;flex-wrap:wrap;gap:10px}
+.soft-pill{
+  padding:10px 18px;
+  border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--line);
+  font-size:15.5px;
+  color:var(--foam);
+  backdrop-filter:blur(8px);
+  text-shadow:none;
+}
+
+/* Contato & Footer */
+#contato{display:flex;align-items:center;text-align:center}
+#contato p{margin-inline:auto}
+.contact-box{max-width:720px;margin:auto;padding:48px 34px}
+.contact-box .sec-label{justify-content:center}
+.contact-box .sec-label::after{content:"";width:22px;height:1px;background:var(--teal-soft);opacity:.8}
+.contact-loc{font:600 14px/1.3 var(--mono);color:var(--teal-soft);margin:0 0 26px}
+.contact-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+footer{
+  position:relative;
+  border-top:1px solid #7dd3fc2e;
+  background:#040d1acc;
+  backdrop-filter:blur(8px);
+  padding:24px 0;
+  font-size:14.5px;
+  color:var(--muted);
+}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px}
+.footer-links a{color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:var(--cyan-soft)}
+
+.egg{background:none;border:0;color:var(--teal);font-size:22px;width:44px;height:44px;cursor:pointer;opacity:.55;position:absolute;z-index:2}
+.egg:hover,.egg:focus-visible,.egg.found{opacity:1}
+#log{position:fixed;bottom:16px;left:50%;translate:-50% 0;width:min(420px,90%);background:var(--foam);color:var(--abyss);border:4px double var(--mid);border-radius:10px;padding:12px 18px;z-index:5;text-shadow:none}
+#log:empty{display:none}
+
+@media(max-width:1000px){
+  .card.wide{display:block}
+  .about-grid{grid-template-columns:1fr}
+  .cert-grid{grid-template-columns:1fr 1fr}
+  .carousel-outer{--vis:2}
+}
+@media(max-width:800px){
+  #hero .wrap{padding:160px 0 76px}
+  .card,.card.wide{grid-column:span 12;display:block}
+  .route{grid-template-columns:1fr}
+  .route>svg{display:none}
+  .edu-grid,.cert-grid{grid-template-columns:1fr}
+  .carousel-outer{--vis:1}
+  .shade{background:linear-gradient(#02091288,#02091248 68%,#02091200)}
+  .about-body,.contact-box,.bars-panel,.tl-card{padding:24px 20px}
+  nav{gap:0 16px;font-size:15px}
+  section.d{padding:84px 0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1!important;transform:none!important}
+  .marquee{overflow-x:auto}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="#hero" class="brand">Raphael Marendino<span>RM.dev</span></a>
+    <nav aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#competencias">Competências</a>
+      <a href="#trajetoria">Trajetória</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="foam"></div>
+
+<main>
+<div id="hero">
+  <div class="shade"></div>
+  <div class="wrap">
+    <div class="hero-tag"><span class="pulse" aria-hidden="true"></span>disponível para novas oportunidades</div>
+    <span class="hero-role">Back-end · Automação · Dados</span>
+    <h1>Raphael<br>Marendino</h1>
+    <p class="hero-desc">Analista de dados com foco em <strong>automação de processos</strong> e desenvolvimento back-end. Experiência em <strong>Power BI</strong>, Excel e 9 meses em Datacenter corporativo, além de <strong>n8n</strong> e integrações HTTP.</p>
+    <div class="hero-actions">
+      <a class="btn main" href="#projetos">Ver projetos</a>
+      <a class="btn" href="https://wa.me/5511976829870?text=Ol%C3%A1%2C%20Raphael%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp com (11) 97682-9870">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.95L2 22l5.2-1.36A9.9 9.9 0 1 0 12.04 2zm0 18.14a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.09.81.82-3.01-.2-.31a8.22 8.22 0 1 1 6.95 3.84zm4.51-6.15c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.28.18-.53.06a6.73 6.73 0 0 1-1.98-1.22 7.45 7.45 0 0 1-1.37-1.71c-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.23.25-.86.84-.86 2.05s.88 2.37 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.67-1.18.2-.57.2-1.06.14-1.16-.06-.11-.22-.17-.47-.29z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Python</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">PostgreSQL</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">n8n Automation</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Claude Code</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">JavaScript</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Oracle DB</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Power BI</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Excel Avançado</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">DuckDB</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Git & Scrum</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Datacenter</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Claude Cowork</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">APIs REST & Webhooks</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">MySQL · MariaDB</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">FastAPI</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Python</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">PostgreSQL</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">n8n Automation</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Claude Code</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">JavaScript</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Oracle DB</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Power BI</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Excel Avançado</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">DuckDB</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Git & Scrum</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Datacenter</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">Claude Cowork</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">APIs REST & Webhooks</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">MySQL · MariaDB</span><span class="marquee-sep" aria-hidden="true"></span><span class="marquee-item">FastAPI</span><span class="marquee-sep" aria-hidden="true"></span>
+  </div>
+</div>
+
+<section class="d" id="sobre">
+  <button class="egg" style="right:6%;top:30px" aria-label="Algo brilha na água">✦</button>
+  <div class="wrap">
+    <span class="sec-label">01 / sobre mim</span>
+    <h2>Um oceano de dados, sem margem à vista</h2>
+    <div class="about-grid">
+      <div class="about-body glass reveal">
+        <p>Sou <strong>Raphael Marendino</strong>, desenvolvedor back-end com foco em <strong>automação de processos</strong> e resolução de problemas operacionais através de tecnologia. Graduando em Ciência da Computação pela ENIAC, com técnico concluído em Desenvolvimento de Sistemas pela Rede Federal de Educação Profissional de SP.</p>
+        <p>Tenho <strong>9 meses de experiência corporativa</strong> no Datacenter da Prefeitura de Guarulhos, onde atuei no desenvolvimento de soluções em Python, migração de bancos de dados relacionais (PostgreSQL e Oracle) e manutenção de sistemas internos de grande escala.</p>
+        <p>Atuo também como <strong>analista júnior orientado a dados</strong>: construo e processo dashboards em <strong>Excel</strong> e <strong>Power BI</strong>, transformando dados brutos em indicadores estratégicos para tomada de decisão. Complemento essa atuação com automações via <strong>n8n</strong> — integrações HTTP, webhooks, APIs REST e treinamento de modelos de IA aplicados a processos corporativos.</p>
+        <p>Antes de mergulhar no código ou no painel, gosto de entender o problema e só então escolher a ferramenta certa — unindo perfil técnico, analítico e orientado a resultados.</p>
+        <a class="btn" href="mailto:raphaelmarendino@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          raphaelmarendino@gmail.com
+        </a>
+      </div>
+      <div class="about-aside reveal">
+        <div class="stat-grid">
+          <div class="stat-card glass"><div class="stat-num">9m</div><div class="stat-label">Experiência em Datacenter</div></div>
+          <div class="stat-card glass"><div class="stat-num">8+</div><div class="stat-label">Tecnologias dominadas</div></div>
+          <div class="stat-card glass"><div class="stat-num">4+</div><div class="stat-label">Bancos de dados</div></div>
+          <div class="stat-card glass"><div class="stat-num">∞</div><div class="stat-label">Automações n8n</div></div>
+        </div>
+        <div class="loc-pill glass">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Guarulhos – São Paulo, Brasil
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="d" id="projetos">
+  <div class="wrap">
+    <span class="sec-label">02 / projetos &amp; destaques</span>
+    <h2>O que já construí</h2>
+    <div class="grid">
+      <article class="card wide">
+        <div class="media has-video"><video controls muted playsinline preload="none" poster="videos/vingadores.jpg" src="videos/vingadores.mp4" aria-label="Demonstração do painel Vingadores: Doomsday"></video></div>
+        <div class="info"><h3>Vingadores: Doomsday</h3><dl><dt>Problema</dt><dd>Comparar a recepção e o desempenho dos filmes da franquia.</dd><dt>Solução</dt><dd>Estudo de crítica, público e bilheteria em uma experiência analítica interativa.</dd><dt>Tecnologias</dt><dd>HTML, CSS, data storytelling e análise comparativa</dd></dl><a href="https://github.com/Raphaelmare" target="_blank" rel="noopener noreferrer">Ver perfil no GitHub</a></div>
+      </article>
+      <article class="card wide">
+        <div class="media has-video"><video controls muted playsinline preload="none" poster="videos/painel-rh.jpg" src="videos/painel-rh.mp4" aria-label="Demonstração do painel de RH em Power BI"></video></div>
+        <div class="info"><h3>Painel de pessoas (RH)</h3><dl><dt>Problema</dt><dd>Acompanhar quadro, salários e satisfação em um só lugar.</dd><dt>Solução</dt><dd>Painel com indicadores e gráficos, filtrável por status, unidade e departamento.</dd><dt>Tecnologias</dt><dd>Power BI</dd></dl></div>
+      </article>
+      <article class="card">
+        <div class="media" data-video="" data-poster=""><svg viewBox="0 0 200 140" aria-hidden="true"><ellipse cx="60" cy="35" rx="38" ry="12"/><path d="M22 35v70c0 16 76 16 76 0V35M22 70c0 16 76 16 76 0M112 25h52l18 18v75h-70zM124 62h44M124 80h44M124 98h28"/></svg></div>
+        <div class="info"><h3>Enterprise Document &amp; Data Assistant</h3><dl><dt>Problema</dt><dd>Informação dividida entre planilhas e documentos.</dd><dt>Solução</dt><dd>Assistente para explorá-los em linguagem natural, aproximando consultas e indicadores.</dd><dt>Tecnologias</dt><dd>Python, SQL, DuckDB, FastAPI e IA</dd></dl><a href="https://github.com/Raphaelmare/sistema-de-analise-de-dados-integrado-com-ai" target="_blank" rel="noopener noreferrer">Ver repositório</a></div>
+      </article>
+      <article class="card">
+        <div class="media" data-video="" data-poster=""><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M60 40a50 45 0 0 1 90 25M140 100a50 45 0 0 1-90-25M150 45v22h-22M50 95V73h22"/></svg></div>
+        <div class="info"><h3>Automações do cotidiano</h3><dl><dt>Problema</dt><dd>Tarefas repetitivas para acompanhar informações.</dd><dt>Solução</dt><dd>Rotinas que organizam fluxos e entregam atualizações.</dd><dt>Tecnologias</dt><dd>Python, automação e dados</dd></dl><a href="https://github.com/Raphaelmare/automacoes_diarias" target="_blank" rel="noopener noreferrer">Ver repositório</a></div>
+      </article>
+    </div>
+
+    <div class="sub-head">
+      <h3>Outras entregas e frentes técnicas</h3>
+      <p>Projetos do portfólio original — navegue pelas setas ou deslize para explorar.</p>
+    </div>
+
+    <div class="carousel-outer reveal" id="carouselOuter">
+      <div class="carousel-track" id="carouselTrack">
+        <article class="c-card glass">
+          <div class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V4M18 21v-11"/></svg></div>
+          <div class="c-label">Power BI · Excel · Dados</div>
+          <h4>Dashboards &amp; Análise de Dados</h4>
+          <p>Criação e processamento de dashboards estratégicos em Power BI e Excel, consolidando dados operacionais em indicadores visuais de desempenho (KPIs) para apoio à tomada de decisão corporativa.</p>
+          <div class="c-tags"><span class="tag">Power BI</span><span class="tag teal">Excel Avançado</span><span class="tag">KPIs</span></div>
+        </article>
+        <article class="c-card glass">
+          <div class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="c-label">Python · Datacenter</div>
+          <h4>Otimizador de Processos Internos</h4>
+          <p>Aplicação Python desenvolvida na Prefeitura de Guarulhos para automatizar processos do Datacenter, reduzindo trabalho manual e aumentando a eficiência operacional da equipe.</p>
+          <div class="c-tags"><span class="tag">Python</span><span class="tag teal">Datacenter</span><span class="tag">Automação</span></div>
+        </article>
+        <article class="c-card glass">
+          <div class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></div>
+          <div class="c-label">PostgreSQL · Oracle</div>
+          <h4>Migração de Banco de Dados Legado</h4>
+          <p>Participação ativa na migração, manutenção e recuperação de estruturas legadas de dados. Organização e documentação completa de bancos PostgreSQL e Oracle em ambiente corporativo real.</p>
+          <div class="c-tags"><span class="tag">PostgreSQL</span><span class="tag teal">Oracle</span><span class="tag">Migração</span></div>
+          <a class="c-link" href="https://github.com/Raphaelmare/banco-de-dados" target="_blank" rel="noopener noreferrer">Ver repositório →</a>
+        </article>
+        <article class="c-card glass">
+          <div class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.69.29 1.15.96 1.15 1.7V11c0 .74-.46 1.41-1.15 1.7"/></svg></div>
+          <div class="c-label">n8n · HTTP · IA</div>
+          <h4>Pipeline de Automação com IA</h4>
+          <p>Fluxos completos de automação no n8n integrando HTTP, webhooks e APIs REST. Treinamento de modelo de IA do zero integrado ao pipeline de automação corporativa.</p>
+          <div class="c-tags"><span class="tag">n8n</span><span class="tag teal">HTTP Automation</span><span class="tag">AI Training</span></div>
+        </article>
+        <article class="c-card glass">
+          <div class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+          <div class="c-label">Claude Code · Cowork</div>
+          <h4>Desenvolvimento Assistido por IA</h4>
+          <p>Uso avançado de Claude Code para desenvolvimento em CLI e Claude Cowork para automação de gestão. Integração de IA no fluxo de desenvolvimento e tarefas corporativas diárias.</p>
+          <div class="c-tags"><span class="tag">Claude Code</span><span class="tag teal">Cowork</span><span class="tag">AI-driven Dev</span></div>
+        </article>
+        <article class="c-card glass">
+          <div class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="c-label">Full Stack · Web</div>
+          <h4>Sistemas Internos Web</h4>
+          <p>Colaboração no desenvolvimento de sistemas internos com JavaScript, React e Bootstrap. Criação de interfaces funcionais integradas a bancos de dados relacionais via SQL.</p>
+          <div class="c-tags"><span class="tag">JavaScript</span><span class="tag teal">React</span><span class="tag">Bootstrap</span></div>
+        </article>
+        <article class="c-card glass">
+          <div class="c-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+          <div class="c-label">APIs · Webhooks</div>
+          <h4>Integração via APIs REST</h4>
+          <p>Automações end-to-end com integrações HTTP, consumo de APIs REST externas, tratamento de webhooks e construção de fluxos completos para sistemas corporativos.</p>
+          <div class="c-tags"><span class="tag">APIs REST</span><span class="tag teal">Webhooks</span><span class="tag">HTTP Flows</span></div>
+        </article>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button type="button" class="c-btn" id="prevBtn" aria-label="Projeto anterior">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <button type="button" class="c-btn" id="nextBtn" aria-label="Próximo projeto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="d" id="competencias">
+  <button class="egg" style="left:4%;bottom:30px" aria-label="Uma concha diferente">❂</button>
+  <div class="wrap">
+    <span class="sec-label">03 / habilidades</span>
+    <h2>A rota do dado</h2>
+    <div class="route">
+      <svg aria-hidden="true"><line x1="0" y1="2" x2="100%" y2="2"/></svg>
+      <div class="station">
+        <div class="orb"><svg viewBox="0 0 24 24"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg></div>
+        <h3>Coletar e tratar</h3>
+        <ul><li>Python</li><li>ETL</li><li>n8n &amp; HTTP</li></ul>
+      </div>
+      <div class="station">
+        <div class="orb"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg></div>
+        <h3>Organizar e consultar</h3>
+        <ul><li>SQL</li><li>PostgreSQL · Oracle</li><li>MySQL · MariaDB · SQLite</li></ul>
+      </div>
+      <div class="station">
+        <div class="orb"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21v-7M12 21V4M18 21v-11"/></svg></div>
+        <h3>Analisar e comunicar</h3>
+        <ul><li>Power BI</li><li>Excel Avançado</li><li>IA aplicada</li></ul>
+      </div>
+    </div>
+
+    <div class="sub-head">
+      <h3>Stack técnico completo</h3>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card glass">
+        <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><h4>Linguagens</h4></div>
+        <div class="skill-tags"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">C#</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="skill-card glass">
+        <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><h4>Banco de Dados</h4></div>
+        <div class="skill-tags"><span class="tag teal">PostgreSQL</span><span class="tag teal">Oracle</span><span class="tag teal">MySQL</span><span class="tag teal">MariaDB</span><span class="tag teal">SQLite</span><span class="tag teal">DuckDB</span></div>
+      </div>
+      <div class="skill-card glass">
+        <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><h4>Dev &amp; Ferramentas</h4></div>
+        <div class="skill-tags"><span class="tag">Git</span><span class="tag">React</span><span class="tag">Bootstrap</span><span class="tag">FastAPI</span><span class="tag">Scrum</span><span class="tag">Datacenter</span></div>
+      </div>
+      <div class="skill-card glass">
+        <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg><h4>IA &amp; Automação</h4></div>
+        <div class="skill-tags"><span class="tag">n8n</span><span class="tag">HTTP Automation</span><span class="tag">Webhooks</span><span class="tag teal">Treinar modelos IA</span><span class="tag teal">Claude Code</span><span class="tag teal">Claude Cowork</span></div>
+      </div>
+      <div class="skill-card glass">
+        <div class="skill-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V4M18 21v-11"/></svg><h4>Dados &amp; BI</h4></div>
+        <div class="skill-tags"><span class="tag">Power BI</span><span class="tag">Excel Avançado</span><span class="tag teal">Dashboards</span><span class="tag teal">KPIs &amp; Indicadores</span><span class="tag">ETL / Tratamento</span></div>
+      </div>
+    </div>
+
+    <div class="bars-panel glass reveal" id="skillBars">
+      <h4>Proficiência</h4>
+      <div class="bar-item"><div class="bar-meta"><span>n8n &amp; Automação HTTP</span><span>85%</span></div><div class="bar-track"><div class="bar-fill" data-width="85"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>Claude Code &amp; IA Tools</span><span>88%</span></div><div class="bar-track"><div class="bar-fill" data-width="88"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>Python</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-width="80"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>SQL / Bancos de Dados</span><span>78%</span></div><div class="bar-track"><div class="bar-fill" data-width="78"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>JavaScript</span><span>65%</span></div><div class="bar-track"><div class="bar-fill" data-width="65"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>Power BI &amp; Dashboards</span><span>75%</span></div><div class="bar-track"><div class="bar-fill" data-width="75"></div></div></div>
+      <div class="bar-item"><div class="bar-meta"><span>Excel Avançado</span><span>80%</span></div><div class="bar-track"><div class="bar-fill" data-width="80"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="d" id="trajetoria">
+  <div class="wrap">
+    <span class="sec-label">04 / trajetória</span>
+    <h2>Experiência profissional</h2>
+    <ol class="timeline">
+      <li class="reveal">
+        <time>Jan/2026 – Set/2026 · encerrado em setembro</time>
+        <h3>Auxiliar em Automação &amp; Softwares Internos</h3>
+        <div class="tl-company">Automação, IA &amp; Sistemas Corporativos</div>
+        <div class="tl-card glass">
+          <ul>
+            <li>Automação de processos internos com fluxos HTTP e integrações via <strong>n8n</strong></li>
+            <li>Criação e treinamento de modelos de IA do zero com pipelines personalizados no n8n</li>
+            <li>Desenvolvimento de workflows com requisições HTTP, webhooks e APIs REST</li>
+            <li>Organização, manutenção e documentação de softwares internos corporativos</li>
+            <li>Uso orientado de <strong>Claude Cowork</strong> para gestão e automação de tarefas</li>
+            <li>Domínio de <strong>Claude Code</strong> para desenvolvimento assistido por IA em linha de comando</li>
+          </ul>
+        </div>
+      </li>
+      <li class="reveal">
+        <time>Abr/2025 – Dez/2025 · 9 meses</time>
+        <h3>Estagiário de T.I. e Datacenter</h3>
+        <div class="tl-company">Prefeitura de Guarulhos – SP</div>
+        <div class="tl-card glass">
+          <ul>
+            <li>Desenvolvimento de aplicação em Python para otimização de processos internos</li>
+            <li>Apoio na migração, manutenção e organização de bancos de dados (PostgreSQL e Oracle)</li>
+            <li>Participação na documentação e recuperação de estruturas legadas de dados</li>
+            <li>Colaboração no desenvolvimento de sistemas internos corporativos</li>
+            <li>9 meses de imersão em ambiente real de Datacenter corporativo</li>
+          </ul>
+        </div>
+      </li>
+      <li class="reveal">
+        <time>Out/2023 – Dez/2023</time>
+        <h3>Auxiliar de Logística</h3>
+        <div class="tl-company">Mercado Livre</div>
+        <div class="tl-card glass">
+          <ul>
+            <li>Apoio nas atividades de recebimento e expedição de mercadorias</li>
+            <li>Organização de estoque e controle de fluxo logístico</li>
+            <li>Desenvolvimento de disciplina, responsabilidade e trabalho em equipe</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="d" id="formacao">
+  <div class="wrap">
+    <span class="sec-label">05 / educação</span>
+    <h2>Formação acadêmica</h2>
+    <div class="edu-grid reveal">
+      <article class="edu-card glass">
+        <div class="edu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <h3>Bacharelado em Ciência da Computação</h3>
+        <div class="edu-school">ENIAC – Guarulhos, SP</div>
+        <div class="edu-year">2026 – cursando</div>
+        <span class="edu-badge">Em andamento</span>
+      </article>
+      <article class="edu-card glass">
+        <div class="edu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+        <h3>Técnico em Desenvolvimento de Sistemas</h3>
+        <div class="edu-school">Rede Federal de Educação Profissional de SP</div>
+        <div class="edu-year">2024 – 2025</div>
+        <span class="edu-badge done">✓ Concluído</span>
+      </article>
+    </div>
+
+    <div class="sub-head"><h3>Certificações</h3></div>
+    <div class="cert-grid reveal">
+      <div class="cert-card glass">
+        <div class="cert-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+        <div><div class="cert-name">Oracle Data Platform Foundations</div><div class="cert-org">Oracle · Associate</div></div>
+      </div>
+      <div class="cert-card glass">
+        <div class="cert-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21v-7M12 21V4M18 21v-11"/></svg></div>
+        <div><div class="cert-name">Soluções Preditivas com R/Python</div><div class="cert-org">Data Science</div></div>
+      </div>
+      <div class="cert-card glass">
+        <div class="cert-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="cert-name">Excel Intermediário</div><div class="cert-org">Microsoft Office</div></div>
+      </div>
+    </div>
+
+    <div class="sub-head"><h3>Competências comportamentais</h3></div>
+    <div class="soft-grid reveal">
+      <span class="soft-pill">Proatividade</span>
+      <span class="soft-pill">Organização</span>
+      <span class="soft-pill">Aprendizado rápido</span>
+      <span class="soft-pill">Trabalho em equipe</span>
+      <span class="soft-pill">Boa comunicação</span>
+      <span class="soft-pill">Resiliência</span>
+    </div>
+  </div>
+</section>
+
+<section class="d" id="contato">
+  <button class="egg" style="right:10%;bottom:24px" aria-label="Uma garrafa à deriva">⚱</button>
+  <div class="wrap">
+    <div class="contact-box glass reveal">
+      <span class="sec-label">06 / contato</span>
+      <h2>Vamos trabalhar juntos?</h2>
+      <p>Disponível para oportunidades em back-end, automação de processos, análise de dados e Power BI.</p>
+      <p class="contact-loc">Guarulhos – São Paulo, Brasil</p>
+      <div class="contact-actions">
+        <a class="btn main" href="mailto:raphaelmarendino@gmail.com">Enviar e-mail</a>
+        <a class="btn" href="https://wa.me/5511976829870?text=Ol%C3%A1%2C%20Raphael%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp com (11) 97682-9870">WhatsApp</a>
+        <a class="btn" href="https://www.linkedin.com/in/raphael-marendino-140898320/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="btn" href="https://github.com/Raphaelmare" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>© 2026 Raphael Marendino</span>
+    <div class="footer-links">
+      <a href="https://github.com/Raphaelmare" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/Raphaelmare/banco-de-dados" target="_blank" rel="noopener noreferrer">Banco de Dados</a>
+      <a href="https://www.linkedin.com/in/raphael-marendino-140898320/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:raphaelmarendino@gmail.com">E-mail</a>
+      <a href="https://wa.me/5511976829870?text=Ol%C3%A1%2C%20Raphael%21%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </div>
+    <span>Guarulhos, SP</span>
+  </div>
+</footer>
+
+<div id="log" role="status"></div>
+
+<script>
+// Vídeos: preencha data-video="videos/nome.mp4" e data-poster="videos/capa.jpg"
+document.querySelectorAll('.media').forEach(m=>{
+  if(!m.dataset.video)return;
+  const v=document.createElement('video');
+  v.controls=true;v.muted=true;v.preload='none';v.playsInline=true;
+  v.poster=m.dataset.poster;v.src=m.dataset.video;
+  m.classList.add('has-video');
+  m.replaceChildren(v);
+});
+
+// Easter eggs do oceano
+let found=0,t;
+document.querySelectorAll('.egg').forEach(e=>e.onclick=()=>{
+  if(!e.classList.contains('found')){e.classList.add('found');found++}
+  const log=document.getElementById('log');
+  log.textContent=found<3?`Uma descoberta apareceu! Diário do explorador: ${found} de 3.`:'Diário completo! A curiosidade subiu de nível.';
+  clearTimeout(t);t=setTimeout(()=>log.textContent='',3500);
+});
+
+// Reveal suave + barras de proficiência
+const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const reveals=document.querySelectorAll('.reveal');
+const barPanel=document.getElementById('skillBars');
+const fillBars=()=>barPanel?.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.width+'%');
+if(reduceMotion||!('IntersectionObserver' in window)){
+  reveals.forEach(el=>el.classList.add('visible'));
+  fillBars();
+}else{
+  const ro=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target)}
+  }),{threshold:.08});
+  reveals.forEach(el=>ro.observe(el));
+  if(barPanel){
+    const bo=new IntersectionObserver(es=>es.forEach(e=>{
+      if(e.isIntersecting){fillBars();bo.unobserve(e.target)}
+    }),{threshold:.25});
+    bo.observe(barPanel);
+  }
+}
+
+// Carrossel das entregas do portfólio original
+(()=>{
+  const outer=document.getElementById('carouselOuter');
+  const track=document.getElementById('carouselTrack');
+  const dotsWrap=document.getElementById('carouselDots');
+  const prevBtn=document.getElementById('prevBtn');
+  const nextBtn=document.getElementById('nextBtn');
+  if(!track||!outer)return;
+  const cards=[...track.querySelectorAll('.c-card')];
+  const N=cards.length;
+  let cur=0;
+  const visCount=()=>innerWidth<=800?1:innerWidth<=1000?2:3;
+  function buildDots(){
+    dotsWrap.replaceChildren();
+    const pages=Math.max(1,N-visCount()+1);
+    for(let i=0;i<pages;i++){
+      const d=document.createElement('button');
+      d.type='button';
+      d.className='c-dot'+(i===cur?' active':'');
+      d.setAttribute('aria-label',`Ir para slide ${i+1}`);
+      d.addEventListener('click',()=>goTo(i));
+      dotsWrap.appendChild(d);
+    }
+  }
+  function goTo(idx){
+    const vis=visCount(),max=Math.max(0,N-vis);
+    cur=Math.max(0,Math.min(idx,max));
+    const cardW=cards[0].getBoundingClientRect().width;
+    const gap=parseFloat(getComputedStyle(track).columnGap||getComputedStyle(track).gap)||24;
+    track.style.transform=`translateX(-${cur*(cardW+gap)}px)`;
+    dotsWrap.querySelectorAll('.c-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+    prevBtn.disabled=cur===0;
+    nextBtn.disabled=cur>=max;
+  }
+  prevBtn.addEventListener('click',()=>goTo(cur-1));
+  nextBtn.addEventListener('click',()=>goTo(cur+1));
+  addEventListener('resize',()=>{buildDots();goTo(cur)},{passive:true});
+  let tx=0;
+  track.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+  track.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>50)goTo(dx<0?cur+1:cur-1);
+  },{passive:true});
+  buildDots();
+  goTo(0);
+})();
+</script>
+<script type="module">
+try{
+const THREE=await import('three');
+const cv=document.getElementById('sea');
+const low=innerWidth<800||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+r.setPixelRatio(Math.min(devicePixelRatio,low?1.5:2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.5,20000),V=(...a)=>new THREE.Vector3(...a),C=h=>new THREE.Color(h);
+const sun=V(.25,.22,-1).normalize();
+const U={t:{value:0},deep:{value:0},under:{value:0},glow:{value:0},m:{value:sun},mouse:{value:new THREE.Vector2(9,9)},px:{value:r.getPixelRatio()}};
+
+const SKY=`
+float dither(){return (fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;}
+vec3 skyCol(vec3 d){
+  vec3 c=mix(vec3(.055,.205,.325),vec3(.012,.045,.095),pow(max(clamp(d.y*1.6,0.,1.),1e-5),.55));
+  float s=max(dot(d,m),1e-5);
+  return c+vec3(.62,.77,.95)*(pow(s,700.)*.32+pow(s,28.)*.11);
+}
+`;
+const sm=(vs,fs,o={})=>new THREE.ShaderMaterial({uniforms:U,precision:'highp',vertexShader:vs,fragmentShader:'precision highp float;\nuniform float t,deep,under,glow;uniform vec3 m;\n'+SKY+fs,...o});
+const VS='varying vec3 p,w;varying vec2 q;void main(){p=position;q=uv;w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}';
+
+// céu acima e coluna d'água abaixo, na mesma cúpula
+const dome=new THREE.Mesh(new THREE.SphereGeometry(8000,48,32),sm(VS,`
+varying vec3 p;
+void main(){
+  vec3 d=normalize(p);
+  vec3 sky=skyCol(d);
+  float s=dot(d,m);
+  sky=mix(sky,vec3(.89,.94,1.),smoothstep(.99928,.99958,s));
+  vec3 top=mix(vec3(.10,.52,.70),vec3(.02,.11,.21),deep);
+  vec3 bot=mix(vec3(.02,.17,.30),vec3(.004,.022,.05),deep);
+  vec3 sea=mix(bot,top,smoothstep(-.3,.85,d.y));
+  float a=atan(d.x,-d.z);
+  float ray=pow(max(1e-5,sin(a*17.+t*.35)*sin(a*31.-t*.22+d.y*2.)),2.);
+  sea+=vec3(.35,.75,.9)*ray*smoothstep(-.1,.7,d.y)*(1.-deep*.85)*.4;
+  sea+=vec3(.08,.5,.55)*glow*pow(max(1e-5,1.-length(d.xy-vec2(0.,.1))),2.);
+  gl_FragColor=vec4(mix(sky,sea,under)+dither(),1.);
+}`,{side:THREE.BackSide,depthWrite:false}));
+dome.renderOrder=-1;scene.add(dome);
+
+// ondas calculadas pixel a pixel: sem textura, sem repetição, com micro-detalhe capilar no primeiro plano
+const water=new THREE.Mesh(new THREE.PlaneGeometry(30000,30000),sm(VS,`
+varying vec3 w;
+void main(){
+  vec3 toCam=cameraPosition-w;
+  float dist=length(toCam);
+  vec3 V=toCam/max(dist,1e-4);
+  vec2 p=w.xz;
+  float fx=length(dFdx(p)),fy=length(dFdy(p)),foot=min(fx,fy)+max(fx,fy)*.3;
+  vec2 g=vec2(0.),q=p;
+  float len=90.,lost=0.;
+  for(int i=0;i<WAVES;i++){
+    float fi=float(i),a=.35+(fract(fi*.618034)-.5)*2.7,k=6.2831853/len;
+    vec2 d=vec2(sin(a),cos(a));
+    float ph=dot(d,q)*k-t*sqrt(9.8*k)*.55+fi*2.399;
+    float c=exp(sin(ph)-1.)*cos(ph);
+    float keep=1.-smoothstep(.08,.3,foot/len);
+    g+=d*c*.085*keep;lost+=1.-keep;
+    q-=d*c*len*.014;
+    len*=SHRINK;
+  }
+  if(dist<145.){
+    float near=1.-smoothstep(40.,145.,dist);
+    vec2 d1=vec2(sin(-.82),cos(-.82));
+    float k1=6.2831853/1.05;
+    float ph1=dot(d1,q)*k1-t*sqrt(9.8*k1)*.65;
+    float keep1=1.-smoothstep(.08,.28,foot/1.05);
+    g+=d1*(exp(sin(ph1)-1.)*cos(ph1))*.022*near*keep1;
+    vec2 d2=vec2(sin(1.48),cos(1.48));
+    float k2=6.2831853/.58;
+    float ph2=dot(d2,q)*k2-t*sqrt(9.8*k2)*.65+1.7;
+    float keep2=1.-smoothstep(.08,.28,foot/.58);
+    g+=d2*(exp(sin(ph2)-1.)*cos(ph2))*.013*near*keep2;
+  }
+  vec3 n=normalize(vec3(-g.x,1.,-g.y));
+  vec3 R=reflect(-V,n);R.y=abs(R.y);
+  float F=.02+.98*pow(max(1.-clamp(dot(n,V),0.,1.),1e-5),5.);
+  vec3 col=mix(vec3(.008,.035,.071),skyCol(R),F);
+  vec2 vx=-V.xz;
+  float az=max(dot(vx/max(length(vx),1e-5),normalize(m.xz)),1e-5);
+  float path=pow(az,mix(90.,700.,smoothstep(40.,900.,dist)));
+  float s=max(dot(R,m),1e-5),rough=1.+lost*.55;
+  col+=vec3(.863,.933,1.)*(pow(s,190./rough)*1.25/sqrt(rough)+pow(s,30.)*.12)*path*mix(.45,1.,smoothstep(25.,150.,dist));
+  col=mix(col,skyCol(normalize(vec3(-V.x,0.,-V.z))),smoothstep(220.,1500.,dist));
+  gl_FragColor=vec4(col+dither(),1.);
+}`,{defines:low?{WAVES:22,SHRINK:'.83'}:{WAVES:32,SHRINK:'.88'}}));
+water.rotation.x=-Math.PI/2;scene.add(water);
+
+// superfície vista por baixo: janela de Snell e reflexos ondulando
+const roof=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),sm(VS,`
+varying vec3 w;
+void main(){
+  vec2 x=w.xz*.09;
+  float n=sin(x.x+t+sin(x.y*1.7+t*.6))+sin(x.y*1.3-t*.8+sin(x.x*2.1))+sin((x.x+x.y)*.7+t*.5);
+  vec3 v=normalize(w-cameraPosition);
+  float win=smoothstep(.45,.9,v.y+n*.05),far=exp(-length(w-cameraPosition)*.006);
+  vec3 c=mix(vec3(.04,.30,.45),vec3(.65,.92,1.),win)+pow(max(abs(n)/3.,1e-5),3.)*.9;
+  gl_FragColor=vec4(c,far*(1.-deep*.55));
+}`,{transparent:true,depthWrite:false}));
+roof.rotation.x=Math.PI/2;scene.add(roof);
+
+const rayMat=sm(VS,`
+varying vec2 q;varying vec3 w;
+void main(){
+  float e=pow(max(sin(q.x*3.1416),1e-5),3.);
+  float a=e*q.y*(.6+.4*sin(t*.7+w.x))*.16*under*(1.-deep*.8);
+  gl_FragColor=vec4(.55,.88,1.,a);
+}`,{transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+for(let i=0;i<(low?7:16);i++){
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(5+Math.random()*9,110),rayMat);
+  s.position.set((Math.random()-.5)*170,-55,-35-Math.random()*90);
+  s.rotation.z=.22;scene.add(s);
+}
+
+const cloud=(n,f,color,size,op)=>{
+  const a=new Float32Array(n*3);
+  for(let i=0;i<n;i++)a.set(f(i),i*3);
+  const o=new THREE.Points(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(a,3)),new THREE.PointsMaterial({color,size,transparent:true,opacity:op,depthWrite:false}));
+  scene.add(o);return o;
+};
+const R=s=>(Math.random()-.5)*s;
+const snow=cloud(low?700:2200,()=>[R(200),-2-Math.random()*190,R(160)-30],0x9bdcff,.35,.65);
+
+// oceano de dados: cada ponto é um registro, até onde a vista alcança
+const field=(n,fill,vs,fs)=>{
+  const a=new Float32Array(n*3),id=new Float32Array(n);
+  for(let i=0;i<n;i++){a.set(fill(i),i*3);id[i]=Math.random()}
+  const g=new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(a,3)).setAttribute('id',new THREE.BufferAttribute(id,1));
+  const o=new THREE.Points(g,sm(vs,fs,{transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  o.frustumCulled=false;scene.add(o);return o;
+};
+const HEAD='uniform float t,px;uniform vec2 mouse;attribute float id;varying float vA,vH,vI;';
+const surf=field(low?5000:14000,()=>{const d=35*Math.pow(40,Math.random()),a=(Math.random()-.5)*2.3;return[Math.sin(a)*d,.4,-Math.cos(a)*d]},
+HEAD+`void main(){
+  vec3 q=position;
+  q.x+=sin(t*.12+id*40.)*2.;
+  q.y+=sin(t*.6+q.x*.07+q.z*.05)*.35;
+  vec4 mv=viewMatrix*vec4(q,1.);
+  gl_Position=projectionMatrix*mv;
+  float d=-mv.z;
+  vec2 o=gl_Position.xy/gl_Position.w-mouse;
+  o.x*=projectionMatrix[1][1]/projectionMatrix[0][0];
+  vH=1.-smoothstep(.06,.3,length(o));vI=id;
+  vA=(.55+.45*smoothstep(.2,1.,sin(t*.35+id*60.)))*(1.-smoothstep(500.,1400.,d));
+  gl_PointSize=px*(clamp(330./d,2.4,6.)+vH*4.);
+}`,
+`varying float vA,vH,vI;void main(){
+  float a=smoothstep(.5,.1,length(gl_PointCoord-.5));
+  vec3 c=mix(vI<.12?vec3(.08,.72,.65):vec3(.22,.74,.97),vec3(1.),vH);
+  gl_FragColor=vec4(c,a*min(1.,vA+vH*.8));
+}`);
+
+// fragmentos de dados à deriva no mergulho
+const atlas=document.createElement('canvas');atlas.width=atlas.height=512;
+const c2=atlas.getContext('2d');c2.fillStyle='#fff';c2.textAlign='center';c2.textBaseline='middle';
+['0','1','SQL','CSV','{ }','JSON','%','Σ','0101','ETL','#','KPI','2026','</>','1001','id'].forEach((g,i)=>{
+  c2.font=`700 ${g.length>2?44:68}px monospace`;
+  c2.fillText(g,i%4*128+64,(i>>2)*128+64);
+});
+U.atlas={value:new THREE.CanvasTexture(atlas)};U.atlas.value.flipY=false;
+const bits=field(low?900:2400,()=>[(Math.random()-.5)*420,-4-Math.random()*175,-30-Math.random()*260],
+HEAD+`void main(){
+  vec3 q=position;
+  q.y+=sin(t*.15+id*30.)*3.;
+  q.x+=sin(t*.07+id*12.)*5.;
+  vec4 mv=viewMatrix*vec4(q,1.);
+  gl_Position=projectionMatrix*mv;
+  float d=-mv.z;vI=floor(id*16.);vH=0.;
+  vA=smoothstep(25.,60.,d)*(1.-smoothstep(90.,300.,d))*.85;
+  gl_PointSize=px*min(46.,2800./d);
+}`,
+`uniform sampler2D atlas;varying float vA,vI;void main(){
+  vec2 uv=(gl_PointCoord+vec2(mod(vI,4.),floor(vI/4.)))/4.;
+  gl_FragColor=vec4(.5,.86,1.,texture2D(atlas,uv).a*vA);
+}`);
+
+// competências: rede de dados luminosa nas laterais
+const net=new THREE.Group(),nodes=[...Array(36)].map((_,i)=>V((i%2?1:-1)*(22+Math.random()*24),-68+R(34),-45+R(30)));
+const seg=[];nodes.forEach((a,i)=>nodes.forEach((b,j)=>{if(j>i&&a.distanceTo(b)<17)seg.push(a,b)}));
+net.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),new THREE.LineBasicMaterial({color:0x38bdf8,transparent:true,opacity:.45})));
+const ball=new THREE.IcosahedronGeometry(.8,1),lit=c=>new THREE.MeshBasicMaterial({color:c});
+nodes.forEach((p,i)=>{const s=new THREE.Mesh(ball,lit(i%3?0x7dd3fc:0x14b8a6));s.position.copy(p);net.add(s)});
+scene.add(net);
+
+// trajetória: cabo com três boias luminosas
+const line=new THREE.Group();line.position.set(27,0,-48);
+const cable=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,80,6),lit(0x075985));cable.position.y=-112;line.add(cable);
+const rings=[-93,-110,-127].map(y=>{
+  const g=new THREE.Mesh(new THREE.TorusGeometry(4,.22,8,48),lit(0x5eead4));g.position.y=y;line.add(g);
+  const s=new THREE.Mesh(ball,lit(0xeaf6ff));s.position.y=y;line.add(s);return g;
+});
+scene.add(line);
+
+// leito marinho para dar escala
+const bed=new THREE.PlaneGeometry(900,900,90,90),bp=bed.attributes.position;
+for(let i=0;i<bp.count;i++){const x=bp.getX(i),y=bp.getY(i);bp.setZ(i,Math.sin(x*.045)*7+Math.cos(y*.06)*6+Math.sin((x+y)*.15)*2)}
+bed.computeVertexNormals();
+const floor=new THREE.Mesh(bed,new THREE.MeshLambertMaterial({color:0x1b4f68}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-175;
+scene.add(floor,new THREE.HemisphereLight(0x9bdcff,0x03101c,1.6));
+
+scene.fog=new THREE.FogExp2(0x082c4c,0);
+const fogTop=C(0x0b5678),fogBot=C(0x031222);
+
+const ids=['hero','sobre','projetos','competencias','trajetoria','formacao','contato'],depth=[22,-9,-30,-68,-108,-130,-144];
+const sections=ids.map(i=>document.getElementById(i));
+let tops=[],maxScroll=1,lastDepth=null,lastFoam='';
+function measure(){
+  const last=ids.length-1;
+  tops=sections.map(el=>el.offsetTop);
+  maxScroll=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  tops[last]=Math.min(tops[last],maxScroll);
+}
+function target(){
+  if(!tops.length)measure();
+  const y=scrollY,last=ids.length-1;
+  for(let i=0;i<last;i++){
+    if(y<tops[i+1]){
+      const span=Math.max(1,tops[i+1]-tops[i]);
+      return depth[i]+(depth[i+1]-depth[i])*Math.max(0,(y-tops[i])/span);
+    }
+  }
+  return depth[last];
+}
+measure();
+
+const foam=document.getElementById('foam');
+let cy=target(),mx=0,prev=0;
+addEventListener('pointermove',e=>{
+  mx=e.clientX/Math.max(1,innerWidth)-.5;
+  U.mouse.value.set(mx*2,1-e.clientY/Math.max(1,innerHeight)*2);
+},{passive:true});
+
+function draw(ms){
+  const dt=prev?Math.min(.1,(ms-prev)/1000):.016;prev=ms;
+  cy+=(target()-cy)*(still?1:1-Math.exp(-dt*4));
+  const under=THREE.MathUtils.smoothstep(-cy,-1.5,1.5),deep=THREE.MathUtils.clamp(-cy/140,0,1),T=still?0:ms*.001;
+  U.t.value=T;U.under.value=under;U.deep.value=deep;U.glow.value=THREE.MathUtils.clamp((-cy-118)/20,0,1);
+  cam.position.set(still?0:mx*7,cy,0);
+  cam.lookAt(0,cy+(under>.5?22:-6),-100);
+  dome.position.copy(cam.position);
+  water.visible=surf.visible=cy>0;
+  bits.visible=roof.visible=snow.visible=cy<=0;
+  scene.fog.density=under*(.006+deep*.006);
+  scene.fog.color.copy(fogTop).lerp(fogBot,deep);
+  snow.position.y=Math.sin(T*.25)*2;
+  net.position.y=Math.sin(T*.4)*1.2;
+  rings.forEach((g,i)=>g.rotation.set(1.2,T*.3+i,0));
+  const opStr=(Math.max(0,1-Math.abs(cy)/4)*.55).toFixed(3);
+  if(opStr!==lastFoam){lastFoam=opStr;foam.style.opacity=opStr}
+  const rounded=Math.round(cy);
+  if(rounded!==lastDepth){lastDepth=rounded;document.body.dataset.depth=rounded}
+  r.render(scene,cam);
+}
+
+let last=-30;
+const loop=ms=>{
+  if(!document.hidden&&(!low||ms-last>=30)){last=ms;draw(ms)}
+  requestAnimationFrame(loop);
+};
+const size=()=>{
+  const w=cv.clientWidth,h=cv.clientHeight;
+  if(!w||!h)return;
+  const pr=Math.min(devicePixelRatio,low?1.5:2);
+  r.setPixelRatio(pr);U.px.value=pr;
+  r.setSize(w,h,false);
+  cam.aspect=w/h;
+  sun.set(cam.aspect<1?.13:.25,.22,-1).normalize();
+  cam.updateProjectionMatrix();
+  measure();
+  draw(performance.now());
+};
+new ResizeObserver(size).observe(cv);
+new ResizeObserver(measure).observe(document.querySelector('main'));
+addEventListener('load',measure,{once:true});
+document.fonts?.ready.then(measure);
+if(still)addEventListener('scroll',()=>draw(performance.now()),{passive:true});else requestAnimationFrame(loop);
+}catch(e){console.warn('Oceano 3D indisponível, usando o fundo estático.',e);document.getElementById('sea').remove()}
+</script>
+</body>
+</html>
